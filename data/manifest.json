@@ -1,0 +1,38 @@
+{
+  "version": "0.2-pilot-internally-revised",
+  "seed": 447,
+  "language": "it",
+  "status": "internally_revised_pilot_not_frozen_not_expert_validated",
+  "cases": 84,
+  "pairs": 42,
+  "distinct_source_cycles": 42,
+  "scenario_counts": {
+    "documented_domain": 12,
+    "control_superseded_record": 12,
+    "sensor_coverage": 12,
+    "control_other_component": 12,
+    "control_unused_sensors": 12,
+    "freshness": 12,
+    "diagnostic_conflict": 12
+  },
+  "hidden_cooler_state_counts": {
+    "100": 28,
+    "3": 28,
+    "20": 28
+  },
+  "input_characters": {
+    "min": 5334,
+    "max": 5693
+  },
+  "token_budget_status": "Not yet measured with the two model tokenizers; no 2048-token compliance claim",
+  "builder_sha256": "1de92d30c5820d46f0484340065fba3be0f336e953e1ab6d9202b90430ec229b",
+  "files_sha256": {
+    "annotations.jsonl": "8502dbe5e9a6dbec8f2c7c9e05d66dad5d4bfde9fbcb7330cd56a1f8b4f279e7",
+    "documents.json": "5ac1fab6e31581bb949247b3a017696f98362fb1a3bce4c4753139e58917e0b4",
+    "inputs.jsonl": "074e4fe870415cd6da0c05422f9423d2fa19d31ea298ea2ed2dc1e0155b09bf6",
+    "pairs.jsonl": "14aeed93663929a085a131bc23cf4359fc012b62d64c258ed2efaf1bb18514d0",
+    "response.schema.json": "93c77115dbc6e80467018de844d9dc7022f5403816c24dbf6e5ed7da37a53b78",
+    "sources.jsonl": "b2d161490f11f13ebccb8540a299ec3ecb3281b0a7660f0169d2768ec3c6dc4b",
+    "training_provenance.json": "e336d9a513cf183036ba24000b88219a23a33332a249b91803c5dcb0197fffe3"
+  }
+}

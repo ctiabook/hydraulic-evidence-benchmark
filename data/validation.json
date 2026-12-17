@@ -1,0 +1,21 @@
+{
+  "status": "passed_structural_and_procedural_checks",
+  "cases": 84,
+  "pairs": 42,
+  "distinct_sources": 42,
+  "scenario_counts": {
+    "documented_domain": 12,
+    "control_superseded_record": 12,
+    "sensor_coverage": 12,
+    "control_other_component": 12,
+    "control_unused_sensors": 12,
+    "freshness": 12,
+    "diagnostic_conflict": 12
+  },
+  "limitations": [
+    "Not expert validation",
+    "No LLM evaluated",
+    "Tokenizer length not measured",
+    "The deterministic SOP baseline is a construction check, not independent scientific validation"
+  ]
+}

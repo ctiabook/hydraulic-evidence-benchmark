@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it as below."
+title: "Hydraulic evidence benchmark: minimal pairs for evaluating evidence-grounded maintenance proposals of small language models at the IoT edge"
+type: dataset
+version: "0.2"
+license: CC-BY-4.0
+authors:
+  - family-names: Gaeta
+    given-names: Angelo
+    affiliation: "University of Salerno, Department of Business Sciences - Management & Innovation Systems (DISA-MIS)"
+  - family-names: Orciuoli
+    given-names: Francesco
+    affiliation: "University of Salerno, Department of Business Sciences - Management & Innovation Systems (DISA-MIS)"
+keywords:
+  - edge AI
+  - small language models
+  - benchmark
+  - condition-based maintenance
+  - Internet of Things
+references:
+  - type: dataset
+    title: "Condition monitoring of hydraulic systems"
+    authors:
+      - family-names: Helwig
+        given-names: Nikolai
+      - family-names: Pignanelli
+        given-names: Eliseo
+      - family-names: Schütze
+        given-names: Andreas
+    year: 2015
+    doi: 10.24432/C5CW21
+    license: CC-BY-4.0

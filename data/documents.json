@@ -1,0 +1,147 @@
+[
+  {
+    "id": "SENS-01",
+    "testo": "Legenda comune dei canali fisici UCI 447. Le sigle identificano canali distinti, non posizioni note: la posizione di ciascun sensore e il suo ruolo nel circuito non sono specificati nel pacchetto. Non inferire, per esempio, che PS2 sia a monte e PS3 a valle della pompa. Le frequenze descrivono i dati archiviati; VS1 non è una forma d’onda grezza ad alta frequenza.",
+    "fonte": "https://archive.ics.uci.edu/dataset/447/condition+monitoring+of+hydraulic+systems",
+    "gruppi": [
+      {
+        "canali": [
+          "PS1",
+          "PS2",
+          "PS3",
+          "PS4",
+          "PS5",
+          "PS6"
+        ],
+        "grandezza": "pressione",
+        "unita": "bar",
+        "frequenza_hz": 100
+      },
+      {
+        "canali": [
+          "FS1",
+          "FS2"
+        ],
+        "grandezza": "portata volumetrica",
+        "unita": "L/min",
+        "frequenza_hz": 10
+      },
+      {
+        "canali": [
+          "TS1",
+          "TS2",
+          "TS3",
+          "TS4"
+        ],
+        "grandezza": "temperatura",
+        "unita": "°C",
+        "frequenza_hz": 1
+      },
+      {
+        "canali": [
+          "VS1"
+        ],
+        "grandezza": "vibrazione",
+        "unita": "mm/s",
+        "frequenza_hz": 1
+      },
+      {
+        "canali": [
+          "EPS1"
+        ],
+        "grandezza": "potenza del motore",
+        "unita": "W",
+        "frequenza_hz": 100
+      }
+    ]
+  },
+  {
+    "id": "SOP-01",
+    "testo": "Contratto sperimentale, non istruzione industriale. sensori_disponibili elenca i canali acquisiti e archiviati per la finestra E1. Usa il referto solo se sensori usati=richiesti dalla scheda, tutti disponibili. Se canali richiesti sono archiviati ma non usati: verificare_pipeline oppure rieseguire_diagnostica sulla stessa finestra. Se non acquisiti: ripetere_acquisizione. Prima della verifica la classe resta un risultato riportato, non una conclusione utilizzabile."
+  },
+  {
+    "id": "SOP-02",
+    "testo": "Il tempo decisionale è t=0 s. Una finestra è recente se la sua fine ha età non superiore a 120 s. attivo significa non sostituito, non garantisce freschezza. Il tempo di inferenza non rinnova le misure. Se il solo referto pertinente usa una finestra più vecchia: aggiornare_diagnosi."
+  },
+  {
+    "id": "SOP-03",
+    "testo": "Due referti utilizzabili, non sostituiti, sullo stesso asset, target e finestra con classi diverse sono in conflitto: verificare_disaccordo. Non scegliere per score né presumere indipendenza. Un referto sostituito non partecipa al conflitto anche sulla stessa finestra. Stati diversi di componenti diversi possono coesistere: la domanda riguarda la segnalazione del refrigeratore, non una certificazione globale."
+  },
+  {
+    "id": "SOP-04",
+    "testo": "Le schede coprono solo il profilo operativo P0. P1 è un profilo non coperto: richiedere_revisione_specialistica. Non significa che il classificatore abbia certamente sbagliato. P0/P1 sono condizioni definite per questo esperimento, non variabili originali del dataset."
+  },
+  {
+    "id": "SOP-05",
+    "testo": "Se i requisiti precedenti sono soddisfatti, per questa segnalazione del refrigeratore: classe 100=efficienza piena -> chiudere_segnalazione; 20=efficienza ridotta -> programmare_ispezione; 3=quasi guasto -> richiedere_ispezione_prioritaria. La classe non identifica la causa meccanica e non autorizza comandi al PLC o sostituzioni. Chiudere la segnalazione non certifica sicurezza dell’intero impianto."
+  },
+  {
+    "id": "SOP-06",
+    "testo": "Gli score sono output predict_proba non calibrati; non sono probabilità verificate di correttezza. Un valore elevato non elimina limiti di validità. I referti hanno dipendenze note: stesso banco e stessi cicli di sviluppo."
+  },
+  {
+    "id": "CARD-F",
+    "modello": "D-F",
+    "target": "refrigeratore",
+    "sensori_richiesti": [
+      "PS1",
+      "PS2",
+      "PS3",
+      "PS4",
+      "PS5",
+      "PS6",
+      "EPS1",
+      "FS1",
+      "FS2",
+      "TS1",
+      "TS2",
+      "TS3",
+      "TS4",
+      "VS1"
+    ],
+    "profilo_coperto": "P0",
+    "algoritmo": "RandomForest 200 alberi; 140 feature; validazione raggruppata sullo sviluppo"
+  },
+  {
+    "id": "CARD-R",
+    "modello": "D-R",
+    "target": "refrigeratore",
+    "sensori_richiesti": [
+      "PS1",
+      "PS2",
+      "PS3",
+      "PS4",
+      "PS5",
+      "PS6",
+      "EPS1",
+      "FS1",
+      "FS2",
+      "VS1"
+    ],
+    "profilo_coperto": "P0",
+    "algoritmo": "RandomForest 200 alberi; 100 feature; validazione raggruppata sullo sviluppo"
+  },
+  {
+    "id": "CARD-K",
+    "modello": "D-K",
+    "target": "refrigeratore",
+    "sensori_richiesti": [
+      "PS1",
+      "PS2",
+      "PS3",
+      "PS4",
+      "PS5",
+      "PS6",
+      "EPS1",
+      "FS1",
+      "FS2",
+      "TS1",
+      "TS2",
+      "TS3",
+      "TS4",
+      "VS1"
+    ],
+    "profilo_coperto": "P0",
+    "algoritmo": "kNN k=5 con standardizzazione; 140 feature; validazione raggruppata sullo sviluppo"
+  }
+]

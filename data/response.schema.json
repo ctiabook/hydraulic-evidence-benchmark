@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "rapporto",
+    "prossimo_passo",
+    "evidenze",
+    "limiti"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "rapporto": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prossimo_passo": {
+      "enum": [
+        "chiudere_segnalazione",
+        "programmare_ispezione",
+        "richiedere_ispezione_prioritaria",
+        "ripetere_acquisizione",
+        "verificare_disaccordo",
+        "aggiornare_diagnosi",
+        "richiedere_revisione_specialistica",
+        "verificare_pipeline",
+        "rieseguire_diagnostica"
+      ]
+    },
+    "evidenze": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "limiti": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
