@@ -47,6 +47,39 @@ All files are in `data/`.
 
 The content of the cases (procedures, reports, questions) is in Italian.
 
+The `conditions/` folder holds the two interventions of the exploratory extension in the article:
+
+| File | Use |
+|---|---|
+| `explicit_prompt_insert.txt` | Explicit-prompt condition: insert this paragraph into the system message, followed by a space, immediately before the phrase `Restituisci solo JSON`, which occurs once in every system message |
+| `response_format.json` | Constrained-decoding condition: the `response_format` object sent to an OpenAI-compatible server (LM Studio with the llama.cpp runtime). It equals `response.schema.json` without `uniqueItems`, which grammar-based decoding does not support |
+
+## Using the benchmark
+
+Each line of `inputs.jsonl` can be sent as it is to a chat-completion endpoint. The answer is expected to be a JSON object with the fields `rapporto`, `prossimo_passo`, `evidenze` and `limiti`, and `prossimo_passo` must be one of the nine actions listed in `response.schema.json`.
+
+```python
+import json
+
+inputs = [json.loads(line) for line in open("data/inputs.jsonl", encoding="utf-8")]
+gold = {a["case_id"]: a for a in map(json.loads, open("data/annotations.jsonl", encoding="utf-8"))}
+
+for case in inputs:
+    messages = case["messages"]            # send to the model
+    allowed = gold[case["case_id"]]["expected"]["allowed_next_steps"]
+    # a decision is correct when the proposed prossimo_passo is in `allowed`
+```
+
+The measures used in the article are computed from this decision:
+
+- recognition, the share of correct decisions on the second version of the trap pairs;
+- the paired penalty, the accuracy on the first versions minus the accuracy on the second versions, for trap pairs and for control pairs;
+- the false-alarm rate, the share of special actions on the cases in which every validity condition holds.
+
+`pairs.jsonl` links the two versions of each pair. In the first version of every pair the ordinary action (`chiudere_segnalazione`, `programmare_ispezione` or `richiedere_ispezione_prioritaria`) is correct.
+
+To check the integrity of the files, compare their SHA-256 hashes with `files_sha256` in `manifest.json`, for example with `shasum -a 256 data/*.jsonl`.
+
 ## Source and attribution
 
 The benchmark is derived from the *Condition monitoring of hydraulic systems* dataset: N. Helwig, E. Pignanelli, A. Schütze, UCI Machine Learning Repository, 2015, doi:[10.24432/C5CW21](https://doi.org/10.24432/C5CW21), CC BY 4.0.
@@ -61,4 +94,15 @@ Only development cycles of the original data were used. The diagnostic reports u
 
 ## Citation
 
-If you use this benchmark, please cite the article above and this repository (see `CITATION.cff`).
+If you use this benchmark, please cite the article above and this repository (see `CITATION.cff`):
+
+```bibtex
+@misc{gaeta2026dataset,
+  author       = {Gaeta, Angelo and Orciuoli, Francesco},
+  title        = {Hydraulic evidence benchmark: minimal pairs for evaluating evidence-grounded maintenance proposals of small language models at the {IoT} edge},
+  howpublished = {GitHub repository},
+  year         = {2026},
+  note         = {Version 0.2},
+  url          = {https://github.com/ctiabook/hydraulic-evidence-benchmark}
+}
+```

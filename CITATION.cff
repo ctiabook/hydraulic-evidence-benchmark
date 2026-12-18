@@ -3,6 +3,10 @@ message: "If you use this benchmark, please cite it as below."
 title: "Hydraulic evidence benchmark: minimal pairs for evaluating evidence-grounded maintenance proposals of small language models at the IoT edge"
 type: dataset
 version: "0.2"
+date-released: 2026-12-18
+repository-code: "https://github.com/ctiabook/hydraulic-evidence-benchmark"
+url: "https://github.com/ctiabook/hydraulic-evidence-benchmark"
+abstract: "84 maintenance cases in 42 minimal pairs, derived from a public hydraulic condition-monitoring dataset. In each pair a single metadata item either invalidates the diagnostic report (sensor coverage, data freshness, documented domain, diagnostic conflict) or is irrelevant to it. The benchmark tests whether small language models keep their maintenance proposals within what the evidence supports."
 license: CC-BY-4.0
 authors:
   - family-names: Gaeta
