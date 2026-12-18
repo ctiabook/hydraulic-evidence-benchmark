@@ -97,7 +97,7 @@ Only development cycles of the original data were used. The diagnostic reports u
 If you use this benchmark, please cite the article above and this repository (see `CITATION.cff`):
 
 ```bibtex
-@misc{gaeta2026dataset,
+@misc{hydraulicbenchmark2026,
   author       = {Gaeta, Angelo and Orciuoli, Francesco},
   title        = {Hydraulic evidence benchmark: minimal pairs for evaluating evidence-grounded maintenance proposals of small language models at the {IoT} edge},
   howpublished = {GitHub repository},
