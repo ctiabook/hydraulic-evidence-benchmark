@@ -1,6 +1,6 @@
 # Hydraulic evidence benchmark (v0.2)
 
-Angelo Gaeta, Francesco Orciuoli. University of Salerno, Department of Business Sciences – Management & Innovation Systems (DISA-MIS).
+Angelo Gaeta, Francesco Orciuoli. Università degli Studi di Salerno, Fisciano (SA), Italy.
 
 License: [CC BY 4.0](LICENSE).
 
